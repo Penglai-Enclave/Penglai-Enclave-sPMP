@@ -30,7 +30,7 @@
                 "sfence.vma\n\t"\
                 ".align 2\n\t" \
                 "1: csrw mtvec, t0 \n\t" \
-                : : "r" (pmpaddr), "r" (pmpcfg) : "t0"); \
+                : : "r" (pmpaddr), "r" (pmpcfg) : "t0", "memory"); \
 } while(0)
 
 #define PMP_READ(num, cfg_index, pmpaddr, pmpcfg) do { \
