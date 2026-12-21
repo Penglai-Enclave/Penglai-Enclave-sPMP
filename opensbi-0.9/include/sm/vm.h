@@ -29,7 +29,7 @@ extern pte_t* root_page_table;
 
 static inline void flush_tlb()
 {
-  asm volatile ("sfence.vma");
+  asm volatile ("sfence.vma" ::: "memory");
 }
 
 static inline pte_t pte_create(uintptr_t ppn, int type)
