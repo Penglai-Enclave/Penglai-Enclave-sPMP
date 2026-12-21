@@ -57,7 +57,7 @@
                 "sfence.vma\n\t"\
                 ".align 2\n\t" \
                 "1: csrw mtvec, t0 \n\t" \
-                : : "r" (addr), "r" (pmpc) : "t0"); \
+                : : "r" (addr), "r" (pmpc) : "t0", "memory"); \
 } while(0)
 
 #define _SPMP_READ(n, g, addr, pmpc) do { \
